@@ -1,5 +1,5 @@
 def main():
-    print("Hello from Docker!")
+    print("Hello from the FastAPI Backend!")
 
 
 if __name__ == "__main__":

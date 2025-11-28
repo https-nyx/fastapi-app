@@ -1,10 +1,10 @@
-# Use python as base image (uses Debian as its foundation)
+# Use python as base image (uses Debian as its foundation) FROM python@sha256:d13fa0424035d290decef3d575cea23d1b7d5952cdf429df8f5542c71e961576
 FROM python@sha256:d13fa0424035d290decef3d575cea23d1b7d5952cdf429df8f5542c71e961576
 
 # Set environment variables to be used
 ENV PYTHONUNBUFFERED=1
-ENV APP_USER=cypher
-ENV APP_GROUP=app
+ENV APP_USER=client
+ENV APP_GROUP=backend
 
 # Add a system user for non-root access
 RUN groupadd -r ${APP_GROUP} && useradd -r -g ${APP_GROUP} ${APP_USER}
@@ -27,4 +27,4 @@ USER ${APP_USER}
 
 # Run the app
 ENTRYPOINT ["python3"]
-CMD ["./src/main.py"]
+CMD ["main.py"]
